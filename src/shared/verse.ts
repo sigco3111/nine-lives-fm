@@ -9,6 +9,8 @@ export const OMEN_KINDS = ['crowd', 'fog', 'grudges', 'feast', 'sunny'] as const
 export type OmenKind = (typeof OMEN_KINDS)[number];
 
 export const LIMITS = { title: 60, verse: 620, line: 120, omens: 2 };
+/** 한글은 같은 뜻을 더 짧게 쓴다. 한국어판에서는 최소 길이를 40자로 낮췄다. */
+export const VERSE_MIN = 40;
 
 /** Plain spoken text only. It gets shown on screen and may be read aloud, so no markup, links or control characters. */
 const spoken = (min: number, max: number): z.ZodString =>
@@ -21,7 +23,7 @@ const spoken = (min: number, max: number): z.ZodString =>
 
 export const verseSchema = z.strictObject({
   title: spoken(4, LIMITS.title),
-  verse: spoken(60, LIMITS.verse),
+  verse: spoken(VERSE_MIN, LIMITS.verse),
   /** What changes in the next realm. */
   omens: z.array(z.strictObject({ kind: z.enum(OMEN_KINDS), line: spoken(8, LIMITS.line) })).min(1).max(LIMITS.omens),
 });

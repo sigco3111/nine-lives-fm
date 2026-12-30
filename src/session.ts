@@ -50,7 +50,7 @@ interface Parts {
 
 const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;
 /** Why it didn't work, in as few words as will do. */
-const ROOM_TROUBLE = { full: 'That room is full.', gone: 'No room by that name.', busy: 'Full house. Try again soon.', offline: "Couldn't connect.", left: 'The host has left.', closed: 'Nobody came. Room closed.' };
+const ROOM_TROUBLE = { full: '그 방은 자리가 없어요.', gone: '그런 이름의 방이 없어요.', busy: '자리가 없어요. 조금 뒤에 다시 해보세요.', offline: '연결할 수 없어요.', left: '호스트가 나갔어요.', closed: '아무도 오지 않았어요. 방이 닫혔어요.' };
 const freshTotals = (): Totals => ({ seconds: 0, felled: 0, deaths: 0, vases: 0, treats: 0, kittens: 0 });
 /** Who makes what noise when they open their mouths. */
 const VOICES: Record<BossKind, [string, number]> = { terry: ['grumble', 0.75], maureen: ['hiss', 0.9], gravy: ['bark', 0.9], colin: ['oaf', 0.95], bronton: ['grumble', 0.6], duchess: ['meow', 0.62] };

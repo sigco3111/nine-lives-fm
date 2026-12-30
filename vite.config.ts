@@ -19,6 +19,8 @@ const frontDesk = {
 };
 
 export default defineConfig({
+  // GitHub Pages 프로젝트 사이트(https://sigco3111.github.io/nine-lives-fm/) 기준 경로
+  base: '/nine-lives-fm/',
   plugins: [frontDesk],
   build: {
     target: 'es2022',

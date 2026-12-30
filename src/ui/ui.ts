@@ -118,7 +118,7 @@ export class Ui {
 
   setMuted(muted: boolean): void {
     this.muteButton.replaceChildren(icon(muted ? 'muted' : 'sound'));
-    this.muteButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute');
+    this.muteButton.setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
   }
 
   private open(screen: string, content: HTMLElement | null, focus?: HTMLElement): void {
@@ -237,7 +237,7 @@ export class Ui {
     const key = `${this.touch}${hero.prompt.do}`;
     if (this.prompt.dataset['key'] !== key) {
       this.prompt.dataset['key'] = key;
-      this.prompt.setAttribute('aria-label', { open: 'Open', talk: 'Talk', scratch: 'Scratch', leave: 'Onwards' }[hero.prompt.do]);
+      this.prompt.setAttribute('aria-label', { open: '열기', talk: '말 걸기', scratch: '긁기', leave: '계속' }[hero.prompt.do]);
       this.prompt.replaceChildren(this.touch ? icon('claw') : el('kbd', '', 'E'));
     }
     this.prompt.style.transform = `translate(${Math.round(promptAt.x)}px, ${Math.round(promptAt.y)}px) translate(-50%, -100%)`;
@@ -249,14 +249,14 @@ export class Ui {
     this.tin.dataset['key'] = key;
     const row = (name: string, n: number, of: number): HTMLElement[] => Array.from({ length: of }, (_, i) => { const image = this.picture(name); image.classList.toggle('gone', i >= n); return image; });
     this.tin.replaceChildren(...row('sardine', hero.sardines, pocketOf(hero)), el('kbd', '', 'F'));
-    this.tin.setAttribute('aria-label', `${hero.sardines} sardines`);
+    this.tin.setAttribute('aria-label', `정어리 ${hero.sardines}마리`);
     this.lives.replaceChildren(icon('paw'), String(hero.lives));
-    this.lives.setAttribute('aria-label', `${hero.lives} lives`);
+    this.lives.setAttribute('aria-label', `목숨 ${hero.lives}`);
     const all = w.realm.treats.length;
     this.treats.replaceChildren(...row('treat', all - w.treats.length, all));
-    this.treats.setAttribute('aria-label', `${all - w.treats.length} of ${all} golden sardines`);
+    this.treats.setAttribute('aria-label', `황금 정어리 ${all - w.treats.length}/${all}`);
     this.kittens.replaceChildren(...w.cages.map((c) => { const image = this.picture(`kit_${c.coat}`); image.classList.toggle('gone', c.solid.on); return image; }));
-    this.kittens.setAttribute('aria-label', `${w.cages.filter((c) => !c.solid.on).length} of ${w.cages.length} kittens`);
+    this.kittens.setAttribute('aria-label', `새끼 고양이 ${w.cages.filter((c) => !c.solid.on).length}/${w.cages.length}`);
     this.weapon.replaceChildren(...hero.weapons.map((id) => { const image = this.picture(`w_${id}`); image.classList.toggle('held', id === hero.weapon); image.alt = WEAPON_NAMES[id]; return image; }), hero.weapons.length > 1 ? el('kbd', '', 'Q') : '');
   }
 
@@ -276,7 +276,7 @@ export class Ui {
   /** One of the three cats, breathing. */
   private sprite(role: Role): HTMLElement {
     const node = el('div', 'cat');
-    node.style.backgroundImage = `url('/art/idle_${role}.png')`;
+    node.style.backgroundImage = `url('art/idle_${role}.png')`;
     return node;
   }
 
@@ -291,7 +291,7 @@ export class Ui {
   /** Waiting for a friend to make up his mind. */
   wait(): void {
     this.open('wait', el('div', 'waiting', el('div', 'tuna-face asleep'), el('div', 'dots', el('i'), el('i'), el('i'))));
-    this.layer.setAttribute('aria-label', 'Waiting for the others');
+    this.layer.setAttribute('aria-label', '다른 고양이를 기다리는 중');
   }
 
   private picture(name: string): HTMLImageElement {
@@ -306,7 +306,7 @@ export class Ui {
     if (on) {
       const key = (label: string, name: IconName): HTMLElement => el('div', 'hint', el('kbd', '', label), icon(name));
       this.hints.replaceChildren(el('div', 'hint cross', el('kbd', '', 'W'), el('kbd', '', 'A'), el('kbd', '', 'S'), el('kbd', '', 'D')), key('J', 'claw'), key('Space', 'dash'));
-      this.hints.setAttribute('aria-label', 'WASD to walk, J to attack, Space to dodge');
+      this.hints.setAttribute('aria-label', 'WASD 이동, J 공격, Space 회피');
     }
     this.hints.classList.toggle('shown', on && !this.touch);
   }
@@ -361,7 +361,7 @@ export class Ui {
     mark(chosen);
     const group = el('div', 'cats', ...cards);
     group.setAttribute('role', 'radiogroup');
-    group.setAttribute('aria-label', 'Your cat');
+    group.setAttribute('aria-label', '고양이 선택');
     return group;
   }
 
@@ -379,23 +379,23 @@ export class Ui {
     };
     const levels = el('div', 'picks', ...picks);
     levels.setAttribute('role', 'radiogroup');
-    levels.setAttribute('aria-label', 'Difficulty');
-    const start = button('big', 'Play', () => o.onStart(chosen));
+    levels.setAttribute('aria-label', '난이도');
+    const start = button('big', '시작하기', () => o.onStart(chosen));
     const together = button('big quiet', '', () => { swap(true); if (!this.touch) code.focus(); });
-    together.append(icon('crowd'), 'Together');
+    together.append(icon('crowd'), '함께 하기');
     const code = el('input', 'code');
-    Object.assign(code, { maxLength: 4, placeholder: 'CODE', autocomplete: 'off', spellcheck: false, value: tidyCode(o.invited ?? '') });
-    code.setAttribute('aria-label', 'Room code');
-    const join = button('big', 'Join', () => o.onJoin(code.value));
+    Object.assign(code, { maxLength: 4, placeholder: '코드', autocomplete: 'off', spellcheck: false, value: tidyCode(o.invited ?? '') });
+    code.setAttribute('aria-label', '방 코드');
+    const join = button('big', '참가', () => o.onJoin(code.value));
     const ready = (): void => { code.value = tidyCode(code.value); join.disabled = !CODE.test(code.value); };
     code.addEventListener('input', ready);
     code.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter' && !join.disabled) join.click(); });
     ready();
-    const friends = el('div', 'friends', button('big', 'New room', () => o.onHost(chosen)), code, join, button('plain', 'Back', () => swap(false)));
-    const alone = el('div', 'actions', start, together, o.canContinue && button('big quiet', 'Continue', o.onContinue));
+    const friends = el('div', 'friends', button('big', '방 만들기', () => o.onHost(chosen)), code, join, button('plain', '뒤로', () => swap(false)));
+    const alone = el('div', 'actions', start, together, o.canContinue && button('big quiet', '이어 하기', o.onContinue));
     const swap = (company: boolean): void => { friends.hidden = !company; alone.hidden = company; };
     swap(CODE.test(code.value));
-    const menu = el('main', 'menu', el('h1', 'unseen', 'Wrath of Tuna: an epic about a nap'), el('div', 'choices', this.cats(o.role, o.onRole), levels), alone, friends);
+    const menu = el('main', 'menu', el('h1', 'unseen', '투나의 분노: 낮잠에 관한 서사시'), el('div', 'choices', this.cats(o.role, o.onRole), levels), alone, friends);
     this.open('title', el('div', 'title', this.title.canvas, menu), friends.hidden ? start : join);
     choose(chosen);
     this.title.wear(o.role, true);
@@ -408,14 +408,14 @@ export class Ui {
     const seats = v.seats.map((role, i) => {
       const node = el('div', `seat${role ? '' : ' empty'}${i === v.me ? ' you' : ''}`, this.sprite(role ?? ROLE_LIST[i]!));
       node.style.setProperty('--mine', PLAYER_COLORS[i]!);
-      node.setAttribute('aria-label', role ? `${ROLE_NAMES[role]}${i === v.me ? ', you' : ''}` : 'Empty seat');
+      node.setAttribute('aria-label', role ? `${ROLE_NAMES[role]}${i === v.me ? ', 나' : ''}` : '빈자리');
       return node;
     });
-    const copy = v.code && v.onStart ? button('big quiet', 'Copy link', () => {
-      navigator.clipboard.writeText(`${location.origin}/?room=${v.code}`).then(() => { copy!.textContent = 'Copied'; }, () => { copy!.textContent = `/?room=${v.code}`; });
+    const copy = v.code && v.onStart ? button('big quiet', '링크 복사', () => {
+      navigator.clipboard.writeText(`${location.origin}/?room=${v.code}`).then(() => { copy!.textContent = '복사됨'; }, () => { copy!.textContent = `/?room=${v.code}`; });
     }) : null;
-    const start = v.onStart ? button('big', 'Start', v.onStart) : null;
-    const menu = el('main', 'menu lobby', el('h1', 'unseen', 'Room'), el('div', 'gather', v.code ? el('p', 'word', v.code) : el('div', 'dots', el('i'), el('i'), el('i')), el('div', 'seats', ...seats)), mine !== null && this.cats(mine, v.onRole), el('div', 'actions', start, copy, button('plain', 'Leave', v.onLeave)));
+    const start = v.onStart ? button('big', '시작', v.onStart) : null;
+    const menu = el('main', 'menu lobby', el('h1', 'unseen', '방'), el('div', 'gather', v.code ? el('p', 'word', v.code) : el('div', 'dots', el('i'), el('i'), el('i')), el('div', 'seats', ...seats)), mine !== null && this.cats(mine, v.onRole), el('div', 'actions', start, copy, button('plain', '나가기', v.onLeave)));
     this.open('title', el('div', 'title', this.title.canvas, menu), start ?? undefined);
     if (mine) this.title.wear(mine, true);
     this.title.start();
@@ -423,7 +423,7 @@ export class Ui {
 
   showPause(w: World, onResume: () => void, onQuit: () => void): void {
     const { hero } = w;
-    const go = button('big', 'Resume', onResume);
+    const go = button('big', '계속하기', onResume);
     const thing = (pic: string, name: string): HTMLElement => el('li', '', this.picture(pic), name);
     const boons = (Object.entries(hero.boons) as [BoonId, number][]).filter(([, n]) => n > 0).map(([b, n]) => { const li = el('li', '', icon(BOONS[b].icon), n > 1 ? `x${n}` : ''); li.style.color = BOONS[b].color; li.title = `${BOONS[b].name}: ${BOONS[b].does}`; return li; });
     const keys: [string, IconName][] = [['J', 'claw'], ['Space', 'dash'], ['K', 'rage'], ['F', 'fish'], ['Q', 'swap']];
@@ -431,7 +431,7 @@ export class Ui {
       el('ul', 'gear', ...hero.weapons.map((id) => thing(`w_${id}`, WEAPON_NAMES[id])), ...hero.relics.map((id) => thing(`r_${id}`, RELIC_NAMES[id]))),
       boons.length > 0 && el('ul', 'learned', ...boons),
       !this.touch && el('div', 'keys', ...keys.map(([k, name]) => el('span', '', el('kbd', '', k), icon(name)))),
-      el('div', 'actions', go, button('plain', 'Quit', onQuit)),
+      el('div', 'actions', go, button('plain', '그만두기', onQuit)),
     ), go);
   }
 
@@ -455,7 +455,7 @@ export class Ui {
     const way = Array.from({ length: steps + 1 }, (_, i): [number, number] => { const t = i / steps; return [a[0] + (b[0] - a[0]) * t + Math.sin(t * Math.PI) * (b[1] < a[1] - 60 ? 52 : 0), a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * bow]; });
     const at = ([x, y]: [number, number]): Record<'left' | 'top', string> => ({ left: `${(100 * x) / MAP.w}%`, top: `${(100 * y) / MAP.h}%` });
     const cat = el('div', 'walker');
-    cat.style.backgroundImage = `url('/art/walk_${role}.png')`;
+    cat.style.backgroundImage = `url('art/walk_${role}.png')`;
     const board = el('div', 'map', ...way.map((p, i) => { const dot = el('i', 'step'); Object.assign(dot.style, at(p), { animationDelay: `${0.5 + i * 0.2}s` }); return dot; }), cat);
     cat.style.setProperty('--way', b[0] < a[0] ? '-1' : '1');
     Object.assign(cat.style, at(b));
@@ -468,23 +468,23 @@ export class Ui {
 
   /** Guests get dots instead of a button. The host turns the page for everyone. */
   showVerse(v: Verse, totals: Totals, from: RealmId, onNext: (() => void) | null): void {
-    const go = onNext ? button('big', 'Onwards', onNext) : el('div', 'dots', el('i'), el('i'), el('i'));
+    const go = onNext ? button('big', '계속', onNext) : el('div', 'dots', el('i'), el('i'), el('i'));
     const omens = v.omens.map((o) => el('div', 'omen', icon(OMEN_ICONS[o.kind]), o.line));
     this.open('verse', el('div', 'travel', this.map(from, this.title.role), el('div', 'tale', el('h2', '', v.title), el('p', 'lines', v.verse), this.facts(totals, 4), el('div', 'omens', ...omens), go)), go);
   }
 
   private facts(t: Totals, each: number): HTMLElement {
     const fact = (picture: Node, label: string, value: string): HTMLElement => { const node = el('div', '', picture, value); node.setAttribute('aria-label', `${label}: ${value}`); return node; };
-    return el('div', 'facts', fact(icon('clock'), 'Time', clockText(t.seconds)), fact(icon('skull'), 'Felled', String(t.felled)), fact(icon('paw'), 'Lives lost', String(t.deaths)), fact(this.picture('vase_0'), 'Vases', String(t.vases)), fact(this.picture('kit_ginger'), 'Kittens', `${t.kittens}/${each}`), fact(this.picture('treat'), 'Golden sardines', `${t.treats}/${each}`));
+    return el('div', 'facts', fact(icon('clock'), '시간', clockText(t.seconds)), fact(icon('skull'), '쓰러뜨림', String(t.felled)), fact(icon('paw'), '잃은 목숨', String(t.deaths)), fact(this.picture('vase_0'), '화병', String(t.vases)), fact(this.picture('kit_ginger'), '새끼 고양이', `${t.kittens}/${each}`), fact(this.picture('treat'), '황금 정어리', `${t.treats}/${each}`));
   }
 
   showOver(onRetry: (() => void) | null, onQuit: () => void): void {
-    const go = onRetry ? button('big', 'Again', onRetry) : el('div', 'dots', el('i'), el('i'), el('i'));
-    this.open('over', el('div', 'verse', el('div', 'tuna-face asleep'), el('div', 'nine', ...Array.from({ length: 9 }, () => icon('paw'))), el('div', 'actions', go, button('plain', 'Quit', onQuit))), go);
+    const go = onRetry ? button('big', '다시 하기', onRetry) : el('div', 'dots', el('i'), el('i'), el('i'));
+    this.open('over', el('div', 'verse', el('div', 'tuna-face asleep'), el('div', 'nine', ...Array.from({ length: 9 }, () => icon('paw'))), el('div', 'actions', go, button('plain', '그만두기', onQuit))), go);
   }
 
   showEnding(v: Verse, totals: Totals, freed: Coat[], onHome: () => void): void {
-    const go = button('big', 'Again', onHome);
-    this.open('ending', el('div', 'verse', el('div', 'tuna-face asleep'), el('div', 'litter', ...freed.map((c) => this.picture(`kit_${c}`))), el('h2', '', 'The end.'), el('p', 'lines', v.verse), this.facts(totals, 20), go), go);
+    const go = button('big', '다시 하기', onHome);
+    this.open('ending', el('div', 'verse', el('div', 'tuna-face asleep'), el('div', 'litter', ...freed.map((c) => this.picture(`kit_${c}`))), el('h2', '', '끝.'), el('p', 'lines', v.verse), this.facts(totals, 20), go), go);
   }
 }

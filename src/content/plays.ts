@@ -57,9 +57,9 @@ export const PLAYS: Record<string, Play> = {
     vase.at.y += 0.01;
     d.sound('pop', 0.7, 1.3);
     await d.move(vase, { z: 13 }, 0.25, 'out');
-    await d.say(crumb, 'Please no.');
+    await d.say(crumb, '제발 하지 마.');
     await d.say(tuna, 'Meow.');
-    await d.say(crumb, 'Squire? ME?');
+    await d.say(crumb, '종자? 내가?');
     d.drop(vase);
     d.sound('smash', 0.8);
     d.burst(crumb.at, 18, [0xc86a3c, 0xec9558, 0x3f8a96], { speed: 120, up: 90, gravity: 300, life: 0.8, sprite: 'shard' });
@@ -79,7 +79,7 @@ export const PLAYS: Record<string, Play> = {
     await d.wait(0.4);
     const him = await crash(d, spot, 260, 3);
     d.face(d.tuna, spot);
-    await d.say(him, "I'm fine!");
+    await d.say(him, "난 괜찮아!");
     d.fish(spot, 2);
     await runOff(d, him, 1);
   },
@@ -97,12 +97,12 @@ export const PLAYS: Record<string, Play> = {
     await d.walk(tuna, d.clear({ x: spot.x + 3.4, y: spot.y + 0.8 }), 4.5);
     d.face(tuna, spot);
     await d.wait(0.6);
-    await d.say(tuna, 'MEOW!', true);
+    await d.say(tuna, '야아옹!', true);
     d.pose(her, ['duchess_sit_0', 'duchess_sit_1']);
     d.face(her, tuna.at);
     await d.wait(0.4);
-    await d.say(her, 'Ugh. A stray.');
-    await d.say(her, 'My sunbeam now.');
+    await d.say(her, '윽. 길고양이잖아.');
+    await d.say(her, '이 햇살은 이제 내 거야.');
     // The help arrives.
     const hand = d.add('hand', { x: spot.x + 0.4, y: spot.y + 0.1 });
     hand.z = 300;
@@ -130,7 +130,7 @@ export const PLAYS: Record<string, Play> = {
     d.look({ x: him.at.x, y: him.at.y + 1 });
     await d.walk(tuna, { x: him.at.x + 1.5, y: him.at.y + 1.1 }, 5);
     d.face(tuna, him.at);
-    await d.say(him, 'Scratch my nose?');
+    await d.say(him, '코 좀 긁어줄래?');
     await d.say(tuna, 'Meow?');
     for (let i = 0; i < 3; i++) {
       d.sound('scratch', 0.6, 1.1);
@@ -138,7 +138,7 @@ export const PLAYS: Record<string, Play> = {
       await d.wait(0.28);
     }
     d.hearts({ x: him.at.x, y: him.at.y - 2 }, 9);
-    await d.say(him, 'Ahhhh.', true);
+    await d.say(him, '아아아.', true);
     for (const h of world.heroes) h.hp = h.maxHp;
     d.fish({ x: him.at.x, y: him.at.y + 1.6 }, 2);
   },
@@ -155,7 +155,7 @@ export const PLAYS: Record<string, Play> = {
     d.sound('squawk', 0.4, 0.8);
     await d.wait(1.9);
     d.face(d.tuna, him.at);
-    await d.say(him, 'Nearly!');
+    await d.say(him, '거의 다 왔는데!');
     void d.move(him, { z: 6, spin: 60 }, 0.8, 'in');
     await d.move(him.at, { x: x + 14 }, 0.8, 'in');
     d.drop(him);
@@ -184,12 +184,12 @@ export const PLAYS: Record<string, Play> = {
     await d.move(him, { z: 0 }, 0.24, 'in');
     d.pose(him, ['icarus_sit_0']);
     d.thump(at, 5);
-    await d.say(him, 'Wrong way!');
+    await d.say(him, '반대쪽이야!');
     d.fish(at, 2);
     await runOff(d, him, -1, 9);
     await d.wait(0.5);
     const again = d.add('icarus', { x: tuna.at.x - 14, y: at.y + 0.6 });
-    void d.wait(0.9).then(() => d.say(again, 'Wrong way!', true));
+    void d.wait(0.9).then(() => d.say(again, '반대쪽이야!', true));
     d.sound('ghost', 0.8);
     await d.walk(again, { x: tuna.at.x + 14, y: at.y + 0.2 }, 10, 5);
     d.drop(again);
@@ -201,14 +201,14 @@ export const PLAYS: Record<string, Play> = {
     d.look({ x: her.at.x - 1, y: her.at.y + 0.6 });
     await d.walk(tuna, d.clear({ x: her.at.x - 2.2, y: her.at.y + 1 }), 5);
     d.face(tuna, her.at);
-    await d.say(her, 'Ticket?');
+    await d.say(her, '표는?');
     await d.say(tuna, 'Meow.');
     await d.wait(0.5);
     d.sound('slap', 0.7);
     d.burst({ x: her.at.x - 0.8, y: her.at.y }, 9, [0xa8e4f4, 0xffffff], { speed: 60, life: 0.5, sprite: 'star' });
-    await d.say(her, 'One herring. Valid.');
+    await d.say(her, '청어 한 마리. 유효해.');
     d.sound('bell', 0.8);
-    await d.say(her, 'ALL ABOARD!', true);
+    await d.say(her, '다 탔습니다!', true);
   },
 
   async bolt(d) {
@@ -218,11 +218,11 @@ export const PLAYS: Record<string, Play> = {
     await d.walk(tuna, d.clear({ x: it.at.x - 1.8, y: it.at.y + 0.5 }), 5);
     d.face(tuna, it.at);
     d.sound('tick', 0.9, 1.6);
-    await d.say(it, 'Beep?');
+    await d.say(it, '삐?');
     await d.say(tuna, 'Meow.');
     d.sound('bell', 0.7, 1.6);
     d.hearts({ x: it.at.x, y: it.at.y - 0.6 }, 10);
-    await d.say(it, 'BEEP!', true);
+    await d.say(it, '삐이!', true);
     d.sound('riches', 0.5, 1.3);
     d.fish({ x: it.at.x - 0.6, y: it.at.y + 1.2 }, 3);
     await d.wait(0.4);
@@ -234,7 +234,7 @@ export const PLAYS: Record<string, Play> = {
     const at = d.clear({ x: tuna.at.x - 2.6, y: tuna.at.y + 1.4 });
     d.look(at);
     const him = d.add('icarus', { x: at.x - 9, y: at.y });
-    void d.wait(0.7).then(() => d.say(him, 'HOT HOT HOT!', true));
+    void d.wait(0.7).then(() => d.say(him, '뜨거워 뜨거워!', true));
     d.sound('fire', 0.8);
     const loop: [number, number][] = [[0, 0], [2.4, -1], [3.8, 0.6], [1.6, 1.8], [-1.4, 1], [0, 0]];
     for (const [dx, dy] of loop) {
@@ -252,11 +252,11 @@ export const PLAYS: Record<string, Play> = {
     d.look({ x: him.at.x - 0.8, y: him.at.y + 0.6 });
     await d.walk(tuna, d.clear({ x: him.at.x - 2.4, y: him.at.y + 1 }), 5);
     d.face(tuna, him.at);
-    await d.say(him, 'Name?');
+    await d.say(him, '이름?');
     await d.say(tuna, 'Meow.');
     d.sound('page', 0.7);
     await d.wait(0.5);
-    await d.say(him, 'Not on the list.');
+    await d.say(him, '명단에 없는데.');
     if (!world.friend) return;
     const crumb = d.add('crumb', { x: him.at.x - 0.9, y: him.at.y + 0.5 });
     d.pose(crumb, ['crumb_clash_0', 'crumb_idle_0'], 8);
@@ -267,7 +267,7 @@ export const PLAYS: Record<string, Play> = {
       await d.wait(0.26);
     }
     d.sound('dizzy', 0.8);
-    await d.say(him, 'Right this way, sir.');
+    await d.say(him, '이쪽으로 오세요.');
     d.drop(crumb);
   },
 
@@ -284,13 +284,13 @@ export const PLAYS: Record<string, Play> = {
     void d.move(him, { z: 78 }, 1.6, 'out');
     await d.move(him.at, { x: x + 1 }, 1.6, 'out');
     d.burst({ x: x + 1, y: y - 4 }, 24, [0xffe08a, 0xffffff], { speed: 80, up: 40, gravity: 20, life: 1.2, sprite: 'star', add: true });
-    await d.say(him, 'I DID IT!', true);
+    await d.say(him, '해냈다!', true);
     d.sound('riches', 0.6);
     await d.wait(0.35);
     d.pose(him, ['icarus_fall_0'], 1);
     d.sound('pop', 0.9, 0.6);
     d.burst({ x: x + 1, y: y - 4.5 }, 22, [0xffffff, 0xf0e8ff], { speed: 60, up: 20, gravity: 50, life: 1.6, sprite: 'leaf' });
-    await d.say(him, 'Oh no.');
+    await d.say(him, '아, 안 돼.');
     d.sound('squawk', 0.5, 0.5);
     void d.move(him, { spin: 720 }, 1);
     await d.move(him, { z: -30 }, 0.9, 'in');
@@ -310,16 +310,16 @@ export const PLAYS: Record<string, Play> = {
     await d.walk(tuna, d.clear({ x: spot.x + 2.6, y: spot.y + 0.4 }), 4);
     d.face(tuna, spot);
     await d.wait(0.5);
-    await d.say(her, 'Take it back.');
+    await d.say(her, '이거 다시 가져가.');
     await d.say(tuna, 'Meow?');
     d.face(her, { x: spot.x - 5, y: spot.y });
-    await d.say(her, 'Too quiet up here.');
+    await d.say(her, '여긴 너무 조용해.');
     await d.walk(tuna, { x: spot.x + 1, y: spot.y + 0.1 }, 2);
     d.hearts({ x: spot.x + 0.5, y: spot.y - 0.4 }, 9);
     d.sound('bell', 0.5, 0.8);
     await d.wait(0.9);
     d.face(her, tuna.at);
-    await d.say(her, 'Ew. ...Again.');
+    await d.say(her, '으. ...한 번 더.');
     d.fish({ x: spot.x + 0.4, y: spot.y + 1.4 }, 3);
     await runOff(d, her, 1, 6);
   },
@@ -330,7 +330,7 @@ export const PLAYS: Record<string, Play> = {
     d.look({ x: at.x, y: at.y - 0.5 });
     await d.wait(0.6);
     d.burst(at, 16, [0xffffff, 0xe8dcff], { speed: 60, up: 60, gravity: 30, life: 1.4, sprite: ['puff_1', 'puff_2'] });
-    await d.say(her, 'My FUR!', true);
+    await d.say(her, '내 털!', true);
     d.fish(d.clear(at), 3);
     await flounce(d, her, -1);
   },
@@ -340,10 +340,10 @@ export const PLAYS: Record<string, Play> = {
     d.pose(her, ['duchess_stun_0', 'duchess_stun_1'], 7);
     d.look({ x: at.x, y: at.y - 0.5 });
     await d.wait(0.7);
-    await d.say(her, 'Nobody ever visits me.');
+    await d.say(her, '아무도 날 보러 안 와.');
     d.pose(her, ['duchess_sit_0', 'duchess_sit_1']);
     await d.say(d.tuna, 'Meow?');
-    await d.say(her, 'Hmph.');
+    await d.say(her, '흥.');
     d.fish(d.clear(at), 3);
     await flounce(d, her, 1);
   },

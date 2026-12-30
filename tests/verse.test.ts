@@ -47,9 +47,9 @@ describe('the written verse', () => {
   });
   it('is about what really happened', () => {
     const v = writtenVerse({ ...newDeeds('below'), felled: { bones: 4, gravy: 1 }, deaths: 2, lastKiller: 'a ghost', vases: 1, swings: { opener: 3, herring: 40, yarn: 0, pan: 0, fork: 0, bow: 0, wand: 0 } });
-    expect(v.verse).toContain('He felled 5 enemies, mostly with a fish.');
-    expect(v.verse).toContain('He died twice.');
-    expect(writtenVerse({ ...newDeeds('garden'), vases: 9 }).verse).toContain('9 vases');
+    expect(v.verse).toContain('그는 적 5마리를 쓰러뜨렸다. 주로 청어로 싸웠다.');
+    expect(v.verse).toContain('죽은 횟수는 2번.');
+    expect(writtenVerse({ ...newDeeds('garden'), vases: 9 }).verse).toContain('화병 9개를 깼다');
   });
   it('is kind to people having a hard time', () => {
     expect(writtenVerse({ ...newDeeds('ruins'), deaths: 5 }).omens.map((o) => o.kind)).toEqual(['feast', 'sunny']);

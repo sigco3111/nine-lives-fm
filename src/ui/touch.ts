@@ -61,7 +61,7 @@ export function touchPad(controls: Controls): HTMLElement {
     for (const type of ['pointerup', 'pointercancel', 'pointerleave'] as const) node.addEventListener(type, () => { node.classList.remove('down'); clearInterval(repeat); });
     return node;
   };
-  const root = el('div', 'touch', zone, pad('attack', 'claw', 'Claw'), pad('dash', 'dash', 'Dodge'), pad('power', 'rage', 'Rage'), pad('eat', 'fish', 'Eat'), pad('swap', 'swap', 'Swap'));
+  const root = el('div', 'touch', zone, pad('attack', 'claw', '할퀴기'), pad('dash', 'dash', '회피'), pad('power', 'rage', '분노'), pad('eat', 'fish', '먹기'), pad('swap', 'swap', '무기 교체'));
   root.addEventListener('contextmenu', (e) => e.preventDefault());
   return root;
 }
