@@ -1,120 +1,98 @@
-# Wrath of Tuna
+# 투나의 분노 (Wrath of Tuna) — 한국어판
 
-**An epic about a nap.** The gods stole a cat's sunbeam. He would like it back.
+**낮잠에 관한 서사시.** 신들이 고양이의 햇살을 훔쳐 갔다. 그는 돌려받고 싶다.
 
-**[Play it in your browser](https://nine-lives-fm.vercel.app)**. Free, no login.
+**[브라우저에서 바로 플레이](https://sigco3111.github.io/nine-lives-fm/)** · 설치·로그인·결제 없음
 
-![Tuna, a small cat with a very large fish, takes on fauns and bees in a garden of pink trees and rabbit-shaped hedges](docs/screenshot.jpg)
+![타이틀 화면: 노을 지는 바다 위로 고양이 투나가 서 있고, 아래에 검사·궁수·마법사와 난이도 선택 메뉴가 보인다](docs/ko-title.png)
 
-A funny top-down action RPG, made for the [Ultimate AI Game Hackathon](https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon). Tuna, a temple cat, walks and fights his way from his village by the sea, through Medusa's garden, the underworld and the Cyclops' forge, to the mountain of the gods. Almost none of it is explained in words.
+> 이 저장소는 [Hiteshldt/nine-lives-fm](https://github.com/Hiteshldt/nine-lives-fm)의 **비공식 한국어판**입니다. 원작은 영어로 쓰였고, 이 판은 게임 안의 글자와 문서를 한국어로 옮긴 판입니다. 원작자와 원작 저장소는 아래 [원작과 라이선스](#원작과-라이선스)에 적어 두었습니다.
 
-- Five worlds, each one long road with villages, mazes, crossings and side paths. The day turns to night as you walk, and it rains
-- A story acted out along the way: a mouse who fights beside you, a spoilt rival with your sunbeam, and Icarus, who keeps falling out of the sky
-- Fifteen kinds of monster, some of them enormous, and five bosses who each make a fool of themselves
-- Five weapons, from a letter opener to a frying pan that bats shots back, six relics and nine gifts to learn
-- Traps that hurt monsters as much as you, twenty hidden golden sardines, and twenty caged kittens who follow you once they're out
-- Three cats to choose from: sword, bow or mage, each with their own power
-- Play alone, or with one or two friends. Send them a link and everything gets tougher
-- Three difficulties: House cat, Alley cat and Lion
-- Nine lives. If you stop moving he falls asleep, and that heals him
+## 어떤 게임인가
 
-## Run it
+바닷가 마을의 사원 고양이 **투나**가, 자기가 쓰던 햇살을 훔쳐 간 신들을 찾아 산 아래에서 신들의 산꼭대기까지 걸어 올라가는 탑다운 액션 RPG입니다. 대사는 대부분 여섯 단어를 넘지 않고, 이야기의 절반은 말이 아니라 몸짓과 넘어지는 장면으로 진행됩니다.
 
-You need Node 22.18 or newer.
+- **다섯 개의 지역** — 납토스, 정원, 아래층, 대장간, 위층. 한 지역이 하나의 긴 길이고, 길가에 마을·미로·갈림길·숨은 상자가 붙어 있습니다. 걸어 다니는 동안 낮이 밤으로 바뀌고 비가 내립니다.
+- **길 위에서 벌어지는 이야기** — 같이 싸우는 쥐, 햇살을 빼앗은 라이벌 고양이 더치스, 하늘에서 계속 떨어지는 이카루스.
+- **보스 여섯 명** — 테리, 모린, 세 머리 그레이비, 콜린, 브론튼, 그리고 더치스. 각자 한 번씩 망신을 당합니다.
+- **적 15종**과 다섯 지역의 보스전. 함정은 나에게도 적에게도 똑같이 아픕니다.
+- **무기 7종** (서류 개봉 칼에서 프라이팬까지), **유물 6종**, **보너스 9종**. 레벨이 오르면 보너스 카드 중 하나를 골라 투나를 키웁니다.
+- **고양이 세 마리 중 선택** — 검사, 궁수, 마법사. 각자 다른 무기와 힘을 씁니다.
+- **난이도 세 단계** — 집고양이, 길고양이, 사자.
+- **아홉 개의 목숨.** 가만히 서 있으면 잠들고, 잠들면 체력이 회복됩니다. 급할 때 쓰는 기술이 아니라, 이 게임에서 가장 고양이다운 기술입니다.
+- **황금 정어리 20개**가 숨어 있고, **갇힌 새끼 고양이 20마리**가 있습니다. 한 번 풀어 주면 따라다닙니다.
+- **코러스**가 플레이를 지켜보며 한 줄씩 평합니다. 지역을 마칠 때마다 그 판에 실제로 일어난 일(쓰러뜨린 수, 죽은 횟수, 깬 화병, 잠든 시간, 화낸 횟수)로 운문을 지어 주고, 다음 지역에 어떤 변화가 올지 징조로 알려 줍니다.
+
+## 조작
+
+| | 키보드·마우스 | 터치 |
+|---|---|---|
+| 걷기 | WASD 또는 방향키 | 왼쪽 엄지 패드 |
+| 공격 | J, 또는 적 쪽을 클릭 | 할퀴기 |
+| 회피 | Space | 회피 |
+| 분노 (게이지 절반 이상) | K, 또는 오른쪽 클릭 | 분노 |
+| 정어리 먹기 | F | 먹기 |
+| 무기 바꾸기 | Q | 무기 교체 |
+| 말 걸기·열기·긁기 | E | 대상 위의 발톱을 탭 |
+| 일시정지·음소거 | P, M | 화면 오른쪽 위 버튼 |
+
+모든 공격은 때리기 전에 예고가 나오고, 회피는 그 공격을 그대로 통과합니다. 긁는 기둥을 지나가면 진행 지점이 저장되고, 긁으면 체력과 정어리가 회복됩니다. 발밑의 금색 화살표가 갈 길을 알려 줍니다.
+
+## 실행하기
+
+Node 22.18 이상이 필요합니다.
 
 ```sh
 npm install
-npm run dev        # then open the address it prints
+npm run dev        # 안내되는 주소를 브라우저로 연다
 ```
 
-| Command | What it does |
+| 명령 | 하는 일 |
 |---|---|
-| `npm run dev -- --host` | Also prints an address you can open on a phone on the same Wi-Fi |
-| `npm test` | Runs the tests |
-| `npm run build` | Type-checks and builds into `dist` |
-| `npm run art` | Redraws every picture into `public/art` |
-| `npm run sound`, `npm run vfx` | Rebuild the sounds and borrowed effects from their sources. These need ffmpeg |
+| `npm run dev -- --host` | 같은 와이파이의 휴대폰에서도 열 수 있는 주소를 함께 알려 준다 |
+| `npm test` | 테스트를 돌린다 (120개) |
+| `npm run build` | 타입 검사 후 `dist`로 빌드한다 |
+| `npm run art` | 그림을 모두 다시 그려 `public/art`에 넣는다 |
+| `npm run sound`, `npm run vfx` | 소리와 효과를 원본 소스에서 다시 만든다 (ffmpeg 필요) |
 
-No account, API key or network service is needed to play alone. Playing together needs `api/room.ts` running, which `npm run dev` does for you and Vercel does once it's deployed.
+혼자 플레이할 때는 계정도, API 키도, 네트워크 서비스도 필요 없습니다.
 
-## How to play
+## 구현된 시스템 (코드 기준)
 
-| | Keyboard and mouse | Touch |
-|---|---|---|
-| Walk | WASD or arrows | Left thumb |
-| Attack | J, or click towards something | Claw |
-| Dodge | Space | Dodge |
-| Rage (when the bar is half full) | K, or right-click | Rage |
-| Eat a sardine | F | Eat |
-| Change weapon | Q | Swap |
-| Talk, open, scratch | E | Tap the claw above it |
-| Pause, mute | P, M | Buttons |
+| 계통 | 내용 |
+|---|---|
+| 지역과 길 | `src/content/realms.ts`에 다섯 지역의 배치가 데이터로 적혀 있습니다. 각 지역은 `places` 목록이고, 한 장소마다 크기·바닥·함정·상자·새끼 고양이 우리·NPC·연출·전투 팩이 붙습니다. 지역마다 고정 시드가 있어 같은 지역은 항상 같은 모양입니다. |
+| 전투 | `src/sim/combat.ts`, `src/sim/foes.ts`, `src/sim/bosses.ts`. 적 15종은 각자 이동·공격 패턴을 갖고, 보스 6종은 예고 → 공격 → 경직의 상태 흐름을 씁니다. |
+| 성장 | 경험치로 레벨이 오르고, 레벨마다 보너스 카드 중 하나를 고릅니다. 보너스는 공격력·체력·회피·분노·사거리 같은 수치를 바꿉니다(`src/content/gear.ts`). |
+| 운문과 징조 | `src/content/verses.ts`가 그 판의 기록(`src/sim/deeds.ts`)으로 문장을 만듭니다. 문장은 `src/shared/verse.ts`의 zod 스키마를 통과해야 화면에 나옵니다(길이 제한, 금지 문자, 링크 금지). |
+| 저장 | 진행 중인 여정을 `localStorage`에 저장합니다. 타이틀 화면의 '이어 하기'로 돌아옵니다. |
+| 함께 하기 | 호스트·게스트가 WebRTC로 직접 붙고, `api/room.ts`(Vercel 서버 함수)는 서로의 주소를 한 번씩 전해 주는 역할만 합니다. 게임 트래픽은 그 서버를 지나가지 않습니다. |
 
-**With friends:** press Together, then New room, and send the link or the four letters. Up to three can play. If you fall over, a friend can stand next to you to get you up. You only lose a life when everyone's down.
+## 기술 상세
 
-Everything warns you before it hits. A dodge goes straight through an attack. Walking past a scratching post saves your place. Scratching it heals you and fills your tin. The gold arrow at your feet shows the way.
+- **언어·엔진**: TypeScript 7, Phaser 4 (WebGL, 320×180 픽셀 캔버스), Vite 8, Vitest 5. 검증용 스키마만 zod를 씁니다.
+- **구조**: 규칙(`src/sim`)은 화면을 전혀 모릅니다. 그림과 연출은 `src/game`, HTML로 그리는 HUD·메뉴는 `src/ui`, 통신은 `src/net`이 맡습니다. 그래서 규칙을 브라우저 없이 테스트할 수 있습니다.
+- **결정론**: 월드 생성과 전투가 시드 기반(`mulberry32`)이라, 같은 시드에 같은 입력이면 같은 결과가 나옵니다. 테스트가 이 성질을 직접 확인합니다.
+- **테스트 120개**: 전투·지형·보스·스토리 연출·운문 검증·협동 프로토콜·밸런스(스크립트로 조종하는 플레이어가 실제로 게임을 끝낼 수 있는지)까지 포함합니다.
+- **그림과 소리**: `tools/art`가 코드로 스프라이트와 효과를 그리고, `tools/sound`가 소리를 합성합니다. 결과물(PNG·아틀라스)은 `public/art`에 들어 있습니다.
 
-## How it's built
+## 이 한국어판에서 한 일
 
-TypeScript, Phaser 4 and Vite. The rules know nothing about the screen.
+- **번역**: 타이틀·일시정지·보너스 선택·결과·엔딩 화면, HUD, 접근성 라벨, 보스 6명의 이름과 대사, 마을 주민 대화, 연출 대사 45개, 무기·유물·보너스·직업·난이도 이름, 지역 이름(납토스·정원·아래층·대장간·위층), 코러스의 내레이션과 운문, 방 코드 오류 문구까지 게임 안의 영어 문장을 모두 한국어로 옮겼습니다.
+- **폰트**: 원작은 라틴 문자만 있는 픽셀 폰트(Departure Mono)를 씁니다. 한국어를 위해 픽셀 한글 폰트 **갈무리 11**(SIL Open Font License 1.1, `src/ui/fonts/`)을 넣고 기본 글꼴로 삼았습니다. 라이선스 원문도 함께 들어 있습니다.
+- **배포 경로**: GitHub Pages의 하위 경로(`/nine-lives-fm/`)에서 열리도록 Vite `base`를 잡고, 그림·아이콘 경로를 상대 경로로 바꿨습니다.
+- **문서**: 이 문서를 한국어로 새로 썼고, 원작의 영어 README는 `README.en.md`로 그대로 남겼습니다.
+- **검증한 것**: 타입 검사와 테스트 120개 통과, 배포본에서 타이틀 화면·지역 진입 배너·HUD·일시정지 메뉴가 한국어로 표시되는 것을 직접 확인했습니다.
+- **검증하지 못한 것**: 다섯 지역을 끝까지 플레이해 엔딩과 마지막 운문 화면을 눈으로 확인하지는 못했습니다. 실제 휴대폰에서의 터치 조작과 프레임도 확인하지 못했습니다.
 
-```
- keys, mouse, touch ──> src/input ──> InputFrame
-                                          │
-                                          v
-                 src/sim   the rules: 60 steps a second, no Phaser, no DOM
-                                          │
-                                          v
-                             a World, plus a list of events
-                                          │
-             ┌──────────────┬─────────────┴──┬────────────────┐
-             v              v                v                v
-         src/game        src/ui          src/audio        sim/deeds
-      Phaser: worlds,  HTML: bubbles,  sound and       what you did, for
-      light, shaders   bars, menus     music            the Chorus
-```
+### 알려진 제한
 
-`src/session.ts` connects these and runs the story from title to ending. The scenes along the road are short scripts in [plays.ts](src/content/plays.ts), acted out by [director.ts](src/game/director.ts).
+- **함께 하기(최대 3인 협동)는 이 배포본에서 동작하지 않습니다.** 원작은 방 소개용 서버 함수(`api/room.ts`)를 Vercel에서 돌리는데, GitHub Pages는 서버 함수를 실행할 수 없습니다. 혼자 하는 플레이는 서버 없이 완전히 동작합니다. 협동을 하려면 원작처럼 Vercel에 배포하거나 `npm run dev`로 로컬에서 실행해야 합니다.
+- 원작 타이틀 로고("WRATH OF TUNA")는 그림 파일로 박혀 있어 영어 그대로 두었습니다. 메뉴에는 한국어 제목을 함께 표시합니다.
 
-**Fights** ([src/sim](src/sim)). Combos, dodges, fifteen monster behaviours, traps and six big fights are plain functions over plain data. Every number is in [tuning.ts](src/sim/tuning.ts). The same seed and the same buttons always give the same fight.
+## 원작과 라이선스
 
-**The Chorus** ([src/shared/verse.ts](src/shared/verse.ts)). After each realm the Chorus sings about what you really did and names omens that change the next one: more enemies, fog, harder hits, extra fish or faster learning. A verse is strict JSON checked against a schema and a fixed list of omens. Anything unexpected is refused. Today a hand-written version goes through that check, so an AI writer can be added without the game having to trust it.
-
-**Worlds** ([src/content/realms.ts](src/content/realms.ts), [src/content/journey.ts](src/content/journey.ts), [tools/art/ground.ts](tools/art/ground.ts)). Each world is a list of places: how far from the last one, what's there and who minds. `journey.ts` turns that into land, roads, gates, mazes and crowds, the rules use it as a map, and the art script paints one large picture from the same data. The tests walk every world to check that everything can be reached and no gate can be walked around.
-
-**Light and water** ([src/game](src/game)). [sea.ts](src/game/sea.ts) works out water, lava, mist or cloud at the size of the game's own pixels, using a map of how far each spot is from the shore, with the land reflected in it. [hours.ts](src/game/hours.ts) sets the time of day, colour and rain for each stretch of road. [lens.ts](src/game/lens.ts) is what you see everything through: bloom, shockwaves, heat haze and colour. If the machine can't keep up, it turns the expensive parts off by itself.
-
-**Art** ([tools/art](tools/art)). The worlds, characters and scenery are drawn by code. Some explosions and flames are public-domain animations.
-
-**Sound** ([src/audio](src/audio), [tools/sound](tools/sound)). Recorded effects are placed left, right, near or far. Music is streamed and opens up as a fight gets hotter. [docs/ASSETS.md](docs/ASSETS.md) lists every source.
-
-**Playing together** ([src/net](src/net), [api/room.ts](api/room.ts)). The host's browser runs the real game. Friends send it what they press, twenty times a second it sends back what happened, and all of that goes straight from browser to browser (WebRTC). Waiting for an answer would feel slow, so a guest's own cat moves at once by the same rules, and is corrected when the host's word arrives ([echo.ts](src/net/echo.ts)). The server only introduces people: it passes one note each way, then it's out of the picture. It keeps nothing for longer than ten minutes, has room for three to a party, and limits how many rooms can be opened. The tests play a party over a pretend connection that's slow and loses messages.
-
-**Balance** ([tools/bot](tools/bot)). A scripted player with adjustable reflexes explores, fights and dodges through the whole story as each of the three cats, alone and in a party. It takes 35 to 40 minutes. The tests fail if the easy setting can't be finished with slow reactions, or if any monster strikes without a warning.
-
-## How AI was used
-
-| Tool | Model | What it did |
-|---|---|---|
-| Claude Code (VS Code extension) | Claude Opus 5.6 | Wrote this version: design, story, code, shaders, the scripts that draw the art, tests, and play-testing in Chrome. Found and checked the public-domain sounds and effects |
-| OpenAI Codex | GPT-6 | Redrew the earlier radio game. Tuna's portrait, body, tail and scarf, and the small cat he's based on, come from that work |
-
-Hitesh Gupta wrote the original brief and chose the direction: an ancient, funny, story-based RPG about this cat, then bigger worlds, richer effects, real sound and far fewer words, then long continuous levels with more story and characters, and then three kinds of cat and playing together. [AI_LOG.md](AI_LOG.md) has the prompts and what came of them, starting with the first.
-
-No AI runs inside the game yet.
-
-## Credits
-
-The game is new and made for this event. Greek myth is the inspiration. The characters, story, art and maps are our own, and nothing is taken from any other game. Music, recorded sounds and some effects are public domain (CC0), with thanks to rubberduck, cynicmusic, RandomMind, Spring Spring, SubspaceAudio, CodeManu, ansimuz and everyone else in [docs/ASSETS.md](docs/ASSETS.md).
-
-It began as *Nine Lives FM*, a stealth game about the same cat, which is kept under the tag `stealth-v1`.
-
-Built with [Phaser](https://phaser.io) (MIT), [Zod](https://zod.dev) (MIT), [Vite](https://vite.dev) (MIT) and [Vitest](https://vitest.dev) (MIT). The font is [Departure Mono](https://departuremono.com) by Helena Zhang (SIL Open Font License 1.1).
-
-## What isn't done yet
-
-- An AI writer for the Chorus. The verses are hand-written templates filled with facts about your run.
-- Testing on real phones, and in Firefox. It has been run in Chrome and in WebKit, the engine Safari uses.
-- Difficulty tuned by people. So far only scripted players have finished it.
-- Playing together on strict networks. Some offices and mobile networks block direct connections between browsers. The game says so and you can still play alone. A relay server would fix it, and would cost money to run.
-- Saving a game with friends. Only solo games are saved.
+- **원작**: [Hiteshldt/nine-lives-fm](https://github.com/Hiteshldt/nine-lives-fm) — *Wrath of Tuna*, [Ultimate AI Game Hackathon](https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon) 출품작. 원작 데모: <https://nine-lives-fm.vercel.app>
+- **원작 라이선스**: 원작 저장소에 LICENSE 파일이 없습니다. 그래서 이 저장소는 원작자의 허락을 받은 공식판이 아니라 **비공식 한국어판**이며, 원작자와 원작 저장소를 밝히는 방식으로 공개합니다. 원작자가 원하지 않으면 이 저장소는 비공개로 전환합니다.
+- **폰트**: 갈무리(Galmuri) © 2019–2025 Lee Minseo, SIL Open Font License 1.1 — 원문 `src/ui/fonts/OFL.md`
+- **원작 스크린샷**: `docs/screenshot.jpg`는 원작 저장소의 것을 그대로 씁니다(원작 자료).
