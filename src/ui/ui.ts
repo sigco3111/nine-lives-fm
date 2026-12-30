@@ -92,7 +92,7 @@ export class Ui {
     this.muteButton = button('tool', '', () => this.onMute());
     const pause = button('tool', '', () => this.onPause());
     pause.append(icon('pause'));
-    pause.setAttribute('aria-label', 'Pause');
+    pause.setAttribute('aria-label', '일시정지');
     this.prompt = button('prompt', '', () => this.onUse());
     this.caption.setAttribute('aria-live', 'polite');
     this.bubbles.setAttribute('aria-live', 'polite');
@@ -395,7 +395,7 @@ export class Ui {
     const alone = el('div', 'actions', start, together, o.canContinue && button('big quiet', '이어 하기', o.onContinue));
     const swap = (company: boolean): void => { friends.hidden = !company; alone.hidden = company; };
     swap(CODE.test(code.value));
-    const menu = el('main', 'menu', el('h1', 'unseen', '투나의 분노: 낮잠에 관한 서사시'), el('div', 'choices', this.cats(o.role, o.onRole), levels), alone, friends);
+    const menu = el('main', 'menu', el('h1', 'unseen', '투나의 분노: 낮잠에 관한 서사시'), el('p', 'kicker', '투나의 분노'), el('div', 'choices', this.cats(o.role, o.onRole), levels), alone, friends);
     this.open('title', el('div', 'title', this.title.canvas, menu), friends.hidden ? start : join);
     choose(chosen);
     this.title.wear(o.role, true);

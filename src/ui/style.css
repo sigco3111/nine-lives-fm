@@ -224,6 +224,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .claws { display: flex; gap: 2px; color: #ff7a4a; }
 .claws .icon { width: 20px; height: 20px; }
 .claws .off { opacity: 0.18; }
+.menu .kicker { font-size: 30px; line-height: 1; color: var(--gold); letter-spacing: 2px; text-shadow: 0 3px var(--ink), 3px 0 var(--ink), -3px 0 var(--ink), 0 -3px var(--ink), 0 8px #140f2899; }
 .menu .big { font-size: 28px; padding: 14px 34px 21px; }
 .menu .big:active { padding: 18px 34px 17px; }
 .menu .big .icon { width: 28px; height: 28px; margin-right: 12px; vertical-align: -4px; }
